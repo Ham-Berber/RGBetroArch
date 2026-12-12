@@ -1195,6 +1195,15 @@ static bool input_autoconfigure_scan_config_files_internal(
                autoconfig_handle, input_builtin_autoconfs[i]))
          continue;
 
+      /* SDL_Gamepad exposes standardized button numbers. A matching
+       * device name (e.g. DualSense) can otherwise select the HID
+       * driver's incompatible button layout before the SDL3 fallback. */
+      if (     autoconfig_handle
+            && (autoconfig_handle->flags & AUTOCONF_FLAG_HAS_STANDARD_MAPPING)
+            && string_is_equal(autoconfig_handle->device_info.joypad_driver, "sdl3")
+            && strstr(input_builtin_autoconfs[i], "\ninput_driver = \"hid\"\n"))
+         continue;
+
       /* The builtin is const and the parse mutates, so the copy is
        * handed over: the conf adopts it and entries borrow from it. */
       autoconfig_str = strdup(input_builtin_autoconfs[i]);
