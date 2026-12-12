@@ -20,13 +20,13 @@ Go to Settings --> Input.
 ![step 5](docs/guide/RetroArch_2026-12-12_10_18_30.png)\
 Scroll down to "Light bar". The setting should be between "Motion/Light Sensors" and "Haptic Feedback/Vibration".
 
-![step 6](docs/guide/RetroArch_2026-12-12_10_18_32.png)\
+![step 6](docs/guide/RetroArch_2026-12-12_10_18_32b.png)\
 Light Bar Behavior is set to "Default" by default. This is RetroArch's default setting. In RetroArch's default setting, player 1 is blue, player 2 is red, player 3 is green, and so on. If you want to set a custom color for each port, press the "OK" button and select "Custom".
 
-![step 7](docs/guide/RetroArch_2026-12-12_10_18_41.png)\
+![step 7](docs/guide/RetroArch_2026-12-12_10_18_41b.png)\
 Right here. Select "Custom" rather than "Default".
 
-![step 8](docs/guide/RetroArch_2026-12-12_10_18_44.png)\
+![step 8](docs/guide/RetroArch_2026-12-12_10_18_44b.png)\
 After Light Bar Behavior is set to "Custom", you can choose the color for each port's light bar, from port 1 to port 16. Just select the port you want, and press the "OK" button to begin adjusting the light bar's color.
 
 ![step 9](docs/guide/RetroArch_2026-12-12_10_18_54.png)\
