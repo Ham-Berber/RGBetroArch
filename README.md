@@ -31,15 +31,15 @@ The original `retroarch.exe` remains untouched.
 
 ![step 1](docs/guide/RetroArch_2026-12-12_10_17_43.png)\
 Go to Settings --> Drivers.
-
+\
 
 ![step 2](docs/guide/RetroArch_2026-12-12_10_17_49.png)\
 Go to "Controller".
-
+\
 
 ![step 2](docs/guide/RetroArch_2026-12-12_10_17_57.png)\
 Choose "sdl3".
-
+\
 
 ![step 3](docs/guide/RetroArch_2026-12-12_10_18_04.png)\
 Tap the "Back" button a couple of times. Go to Main Menu --> Restart
