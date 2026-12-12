@@ -21,12 +21,28 @@
 #include <stddef.h>
 
 #include <boolean.h>
+#include <retro_inline.h>
+#include <libretro.h>
 #include <retro_common_api.h>
 
 #include "input_defines.h"
 #include "input_types.h"
 
 RETRO_BEGIN_DECLS
+
+/* Port 1 on the DS adapter uses the left trigger for the stylus. */
+static INLINE unsigned input_remapping_default_button(
+      bool touch_remap, unsigned user, unsigned id)
+{
+   if (touch_remap && user == 0)
+   {
+      if (id == RETRO_DEVICE_ID_JOYPAD_L2)
+         return RETRO_DEVICE_ID_JOYPAD_R2;
+      if (id == RETRO_DEVICE_ID_JOYPAD_R2)
+         return RETRO_DEVICE_ID_JOYPAD_L2;
+   }
+   return id;
+}
 
 /**
  * Loads a remap file from disk to memory.

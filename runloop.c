@@ -3069,6 +3069,20 @@ bool runloop_environment_inst(unsigned slot, unsigned cmd, void *data)
          break;
       }
 
+      case RARCH_ENVIRONMENT_TOUCH_REMAP:
+         if (!sys_info || !data || *(unsigned*)data != 1)
+            return false;
+         if (!sys_info->touch_remap && sys_info == &runloop_st->system && settings)
+         {
+            unsigned id;
+            for (id = RETRO_DEVICE_ID_JOYPAD_L2; id <= RETRO_DEVICE_ID_JOYPAD_R2; id++)
+               if (settings->uints.input_remap_ids[0][id] == id)
+                  input_config_set_remap_id(0, id,
+                        input_remapping_default_button(true, 0, id));
+         }
+         sys_info->touch_remap = true;
+         return true;
+
       case RETRO_ENVIRONMENT_SET_INPUT_DESCRIPTORS:
       {
          if (sys_info)
@@ -5722,6 +5736,11 @@ void runloop_system_info_free(void)
    runloop_st->frontend_key_event                     = NULL;
    runloop_st->secondary_key_event                    = NULL;
 
+   if (sys_info->touch_remap)
+   {
+      input_config_set_remap_id(0, RETRO_DEVICE_ID_JOYPAD_L2, RETRO_DEVICE_ID_JOYPAD_L2);
+      input_config_set_remap_id(0, RETRO_DEVICE_ID_JOYPAD_R2, RETRO_DEVICE_ID_JOYPAD_R2);
+   }
    memset(&runloop_st->system, 0, sizeof(rarch_system_info_t));
 }
 

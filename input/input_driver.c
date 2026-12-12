@@ -5128,7 +5128,7 @@ void input_config_set_remap_id(unsigned user, unsigned id, unsigned remap)
    settings_t *settings = config_get_ptr();
    if (     !settings
          || user >= MAX_USERS
-         || id >= RARCH_CUSTOM_BIND_LIST_END)
+         || id >= RARCH_REMAP_SOURCE_END)
       return;
    settings->uints.input_remap_ids[user][id] = remap;
    input_config_binds_changed();
@@ -5276,6 +5276,7 @@ static const input_pad_view_t *input_pad_touchpad(
       if (input_touchpad_copy_gen[pad] != input_poll_generation + 1)
       {
          input_touchpad_copy_gen[pad] = input_poll_generation + 1;
+         copy->touch_height = 0;
          copy->touchpad = joypad->get_touchpad(pad, copy);
       }
       view = copy;
@@ -5323,6 +5324,8 @@ static int16_t input_touchpad_device_state(
    /* one touchpad a pad */
    if (!view || idx >= 16)
       return 0;
+   if (id == 0x4453) /* RGBetroArch private touch pad height query */
+      return (int16_t)view->touch_height;
    fingers = view->touch_down & 3;
    if (id == RETRO_DEVICE_ID_POINTER_COUNT)
       return (int16_t)((fingers & 1) + (fingers >> 1));
@@ -19276,12 +19279,16 @@ void input_driver_poll(void)
          input_bits_t *p_new_state       = (input_bits_t*)&current_inputs;
          unsigned input_analog_dpad_mode = settings->uints.input_analog_dpad_mode[i];
 
+         bool touch_remap = i == 0 && mapped_port == 0
+               && runloop_state_get_ptr()->system.touch_remap
+               && (device == RETRO_DEVICE_JOYPAD || device == RETRO_DEVICE_ANALOG);
+
          /* Nothing of this user's is mapped to anything else: there
           * is nothing to work out, and the pad is not read for it.
           * What the last poll that did have work left behind is
           * cleared, once. */
          if (!input_remap_user_has_work(settings, input_st,
-                  (unsigned)i, device))
+                  (unsigned)i, device) && !touch_remap)
          {
             if (input_st->remap_worked & (1U << i))
             {
@@ -19466,7 +19473,29 @@ void input_driver_poll(void)
                if (input_macros.users & (1u << i))
                   handle->buttons[i].data[0] |= input_macro_frame((unsigned)i);
                /* the touchpad's halves, pressed in: as remapped buttons */
-               if (input_remap_kept.halves & (1u << i))
+               if (touch_remap)
+               {
+                  const input_pad_view_t *pad = input_pad_touchpad(
+                        joypad, joypad_info[i].joy_idx);
+                  if (pad && (pad->touch_down & 3))
+                  {
+                     for (j = RARCH_TOUCH_CONTACT; j <= RARCH_TOUCH_CLICK; j++)
+                     {
+                        unsigned target = settings->uints.input_remap_ids[i][j];
+                        if (j == RARCH_TOUCH_CLICK && !(pad->touch_down & INPUT_PAD_TOUCH_PRESS))
+                           continue;
+                        if (target < RARCH_FIRST_CUSTOM_BIND)
+                        {
+                           BIT256_SET(handle->buttons[i], target);
+                           handle->buttons[i].analog_buttons[target] = 32767;
+                        }
+                        else if (target < RARCH_ANALOG_BIND_LIST_END)
+                           handle->analog_value[i][target - RARCH_FIRST_CUSTOM_BIND] =
+                                 (target & 1) ? -32767 : 32767;
+                     }
+                  }
+               }
+               else if (input_remap_kept.halves & (1u << i))
                   handle->buttons[i].data[0] |= input_touchpad_halves(
                         settings, joypad, joypad_info[i].joy_idx, (unsigned)i);
 
@@ -20626,6 +20655,11 @@ void input_remapping_defaults_into(settings_t *settings)
    unsigned i, j;
    bool first_press = input_first_press_enabled();
 
+   configuration_set_uint(settings,
+         settings->uints.input_remap_ids[0][RARCH_TOUCH_CONTACT], RARCH_UNMAPPED);
+   configuration_set_uint(settings,
+         settings->uints.input_remap_ids[0][RARCH_TOUCH_CLICK], RETRO_DEVICE_ID_JOYPAD_R2);
+
    for (i = 0; i < MAX_USERS; i++)
    {
       /* Button/keyboard remaps */
@@ -20659,6 +20693,13 @@ void input_remapping_set_defaults(bool clear_cache)
    input_config_binds_changed();
 
    input_remapping_defaults_into(settings);
+   if (!clear_cache && runloop_state_get_ptr()->system.touch_remap)
+   {
+      unsigned id;
+      for (id = RETRO_DEVICE_ID_JOYPAD_L2; id <= RETRO_DEVICE_ID_JOYPAD_R2; id++)
+         configuration_set_uint(settings, settings->uints.input_remap_ids[0][id],
+               input_remapping_default_button(true, 0, id));
+   }
 
    /* first-press assignment starts over; the setting is looked at
     * here, so changing it applies from the next content start */

@@ -7824,11 +7824,11 @@ static int menu_displaylist_parse_input_description_list(
       return 0;
 
    /* Determine user/button indices */
-   user_idx    = (info->type - MENU_SETTINGS_INPUT_DESC_BEGIN) / RARCH_ANALOG_BIND_LIST_END;
-   btn_idx     = (info->type - MENU_SETTINGS_INPUT_DESC_BEGIN) - RARCH_ANALOG_BIND_LIST_END * user_idx;
+   user_idx    = MENU_REMAP_USER(info->type);
+   btn_idx     = MENU_REMAP_SOURCE(info->type);
 
    if (   (user_idx >= MAX_USERS)
-       || (btn_idx >= RARCH_CUSTOM_BIND_LIST_END))
+       || (btn_idx >= RARCH_REMAP_SOURCE_END))
       return 0;
 
    mapped_port = input_remapping_user_port(user_idx);
@@ -16668,6 +16668,19 @@ static bool menu_displaylist_ctl_internal(
                                  MENU_SETTINGS_INPUT_DESC_BEGIN +
                                  (port * RARCH_ANALOG_BIND_LIST_END) + retro_id, 0, 0, NULL))
                               count++;
+                           if (     !port && !mapped_port
+                                 && retro_id == RETRO_DEVICE_ID_JOYPAD_START
+                                 && runloop_state_get_ptr()->system.touch_remap)
+                           {
+                              if (menu_entries_append(list, "Touch Pad Finger Contact",
+                                    "p1_touchpad_contact", MSG_UNKNOWN,
+                                    MENU_SETTINGS_INPUT_CONTACT, 0, 0, NULL))
+                                 count++;
+                              if (menu_entries_append(list, "Touch Pad Button Click",
+                                    "p1_touchpad_click", MSG_UNKNOWN,
+                                    MENU_SETTINGS_INPUT_CLICK, 0, 0, NULL))
+                                 count++;
+                           }
                         }
                         else if (device == RETRO_DEVICE_KEYBOARD)
                         {

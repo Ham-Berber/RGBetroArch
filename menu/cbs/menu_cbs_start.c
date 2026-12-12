@@ -262,22 +262,29 @@ static int action_start_input_desc(
 
    if (settings && sys_info)
    {
-      unsigned user_idx    = (type - MENU_SETTINGS_INPUT_DESC_BEGIN) / RARCH_ANALOG_BIND_LIST_END;
-      unsigned btn_idx     = (type - MENU_SETTINGS_INPUT_DESC_BEGIN) - RARCH_ANALOG_BIND_LIST_END * user_idx;
+      unsigned user_idx    = MENU_REMAP_USER(type);
+      unsigned btn_idx     = MENU_REMAP_SOURCE(type);
       unsigned mapped_port = input_remapping_user_port(user_idx);
 
       if (     (user_idx    >= MAX_USERS)
             || (mapped_port >= MAX_USERS)
-            || (btn_idx     >= RARCH_CUSTOM_BIND_LIST_END))
+            || (btn_idx     >= RARCH_REMAP_SOURCE_END))
          return 0;
 
-      /* Check whether core has defined this input */
-      if (sys_info->input_desc_btn[mapped_port][btn_idx] && *sys_info->input_desc_btn[mapped_port][btn_idx])
+      if (btn_idx >= RARCH_TOUCH_CONTACT)
       {
-         input_config_set_remap_id(user_idx, btn_idx, btn_idx);
+         input_config_set_remap_id(user_idx, btn_idx,
+               btn_idx == RARCH_TOUCH_CLICK ? RETRO_DEVICE_ID_JOYPAD_R2 : RARCH_UNMAPPED);
+         return 0;
       }
-      else
-         input_config_set_remap_id(user_idx, btn_idx, RARCH_UNMAPPED);
+
+      {
+         unsigned target = input_remapping_default_button(sys_info->touch_remap,
+               user_idx, btn_idx);
+         const char *desc = sys_info->input_desc_btn[mapped_port][target];
+         input_config_set_remap_id(user_idx, btn_idx,
+               desc && *desc ? target : RARCH_UNMAPPED);
+      }
    }
 
    return 0;

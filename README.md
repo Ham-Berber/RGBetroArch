@@ -3,7 +3,8 @@
 RGBetroArch is a fork of RetroArch that allows you to customize
 the color of your controller's light bar directly from within
 RetroArch, without requiring third-party software such as
-DS4Windows.
+DS4Windows. It also supports using a DualShock 4 or DualSense touch pad as a
+Nintendo DS stylus with the [companion melonDS DS core](https://github.com/Ham-Berber/melonds-ds4).
 
 ## Features
 
@@ -26,6 +27,30 @@ DS4Windows.
 3. Launch `retroarch-lightbar.exe`.
 
 The original `retroarch.exe` remains untouched.
+
+## Nintendo DS touch controls
+
+Use the Windows x64 touch pad bundle from [Releases](https://github.com/Ham-Berber/RGBetroArch/releases).
+It includes the matching [melonDS DS fork](https://github.com/Ham-Berber/melonds-ds4).
+Back up any existing `retroarch-lightbar.exe` and `cores/melondsds_libretro.dll` before extracting.
+The light bar settings also work independently of the core.
+
+1. Set **Settings → Drivers → Controller** to **sdl3** and restart RGBetroArch.
+2. Load the bundled melonDS DS core and a DS game. Choose **Quick Menu → Core Options → Screen → Touch Mode → Pointer** for touch pad play or **Auto** to also use the right stick.
+3. Slide a finger to aim. Click the pad to tap, or hold **L2** while sliding to draw or scratch. Lifting your finger ends the stroke.
+
+Change these bindings under **Quick Menu → Controls → Port 1 Controls**.
+
+| Input | Default action |
+| --- | --- |
+| Touch Pad Finger Contact | Unbound |
+| Touch Pad Button Click | Touch Joystick |
+| Left Trigger (L2) | Touch Joystick |
+| Right Trigger (R2) | Speedup/Slowdown Pointer+Enable Alternate Controls |
+
+For touch on contact, bind **Touch Pad Finger Contact** to **Touch Joystick**.
+Saved remaps can override the defaults. Standard core updates can replace the custom DLL.
+The earlier `platinum_ds_original.dll` is no longer needed.
 
 ## How to change your controller's light bar color:
 

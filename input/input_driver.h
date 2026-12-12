@@ -676,6 +676,7 @@ typedef struct input_pad_view
    uint32_t     touch[INPUT_PAD_VIEW_TOUCHES];
    uint8_t      touch_down;
    bool         touchpad;   /* the pad has one */
+   uint16_t     touch_height; /* Sony sensor height relative to a width of 1920 */
 } input_pad_view_t;
 
 struct rarch_joypad_driver
