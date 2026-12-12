@@ -14,6 +14,9 @@ Tap the "Back" button a couple of times. Go to Main Menu --> Restart
 
 After restarting, the light bar on your DualShock 4 or DualSense controller should turn **BRIGHT** blue. Like, $\color{#0000ff}{\textsf{\#0000FF}}$ blue.
 
+$\color{#c026d3}{\textsf{\#hamburger}}$
+
+
 ![step 4](docs/guide/RetroArch_2026-12-12_10_18_25.png)\
 Go to Settings --> Input.
 
