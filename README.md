@@ -34,12 +34,10 @@ Go to Settings --> Drivers.
 
 <br>
 <br>
-<br>
 
 ![step 2](docs/guide/RetroArch_2026-12-12_10_17_49.png)\
 Go to "Controller".
 
-<br>
 <br>
 <br>
 
@@ -48,30 +46,50 @@ Choose "sdl3".
 
 <br>
 <br>
-<br>
 
 ![step 3](docs/guide/RetroArch_2026-12-12_10_18_04.png)\
 Tap the "Back" button a couple of times. Go to Main Menu --> Restart
 
 After restarting, the light bar on your DualShock 4 or DualSense controller should turn **BRIGHT** blue. Like, $`\color{#0000ff}{\textsf{\#0000FF}}`$ blue. DualSense controllers will also have their player indicator light(s) turn on (white dot that appears between the touch pad and the "PS" button).
 
+<br>
+<br>
+
 ![step 4](docs/guide/RetroArch_2026-12-12_10_18_25.png)\
 Go to Settings --> Input.
+
+<br>
+<br>
 
 ![step 5](docs/guide/RetroArch_2026-12-12_10_18_30.png)\
 Scroll down to "Light bar". The setting should be between "Motion/Light Sensors" and "Haptic Feedback/Vibration".
 
+<br>
+<br>
+
 ![step 6](docs/guide/RetroArch_2026-12-12_10_18_32b.png)\
 By default, RGBetroArch preserves RetroArch's original light bar behavior (player 1 is blue, player 2 is red, player 3 is green, and so on). To customize these colors, select "Light Bar Behavior" and change it from "Default" to "Custom".
+
+<br>
+<br>
 
 ![step 7](docs/guide/RetroArch_2026-12-12_10_18_41b.png)\
 Right here. Select "Custom" rather than "Default".
 
+<br>
+<br>
+
 ![step 8](docs/guide/RetroArch_2026-12-12_10_18_44b.png)\
 After Light Bar Behavior is set to "Custom", you can choose the color for each port's light bar, from port 1 to port 16. Just select the port you want, and press the "OK" button to begin adjusting the light bar's color.
 
+<br>
+<br>
+
 ![step 9](docs/guide/RetroArch_2026-12-12_10_18_54.png)\
 This is the menu that allows you to change the color of a light bar by adjusting the red, green and blue values. Choose either red, blue, or green and press OK to select a value.
+
+<br>
+<br>
 
 ![step 10](docs/guide/RetroArch_2026-12-12_10_58_39.png)\
 In this menu, you choose a value between 0 and 255.
@@ -104,6 +122,9 @@ $\color{#ff00ff}{\textsf{Magenta}}$: Red = 1, Green = 0, Blue = 1.\
 $\color{#ff0080}{\textsf{Rose}}$: Red = 2, Green = 0, Blue = 1.
 
 You could also set all the values to zero if you prefer to keep the light bar OFF.
+
+<br>
+<br>
 
 ![step 11](docs/guide/RetroArch_2026-12-12_10_19_01.png)\
 Personally, I like to use this color: Red = 0, Green = 1, Blue = 1.
