@@ -34,7 +34,7 @@ S_UINT_EX_NS(input_lightbar_behavior, INPUT_LIGHTBAR_BEHAVIOR, "input_lightbar_b
       0, SD_FLAG_NONE, SDESC_RANGE_MINMAX, 0, 0, 1, 1, 0, setting_action_ok_uint,
       setting_get_string_representation_lightbar_behavior, NULL, NULL,
       setting_uint_action_left_with_refresh, setting_uint_action_right_with_refresh,
-      ST_UI_TYPE_UINT_COMBOBOX, "Light Bar Behaviour")
+      ST_UI_TYPE_UINT_COMBOBOX, "Light Bar Behavior")
 S_ACTION_NS(INPUT_LIGHTBAR_PORT_1, "input_lightbar_port_1", "Port 1 RGB")
 S_UINT_EX_NS(input_lightbar_rgb[0][0], INPUT_LIGHTBAR_PORT_1_RED, "input_lightbar_port_1_red",
       0, SD_FLAG_NONE, SDESC_RANGE_MINMAX, 0, 0, 255, 1, 0, setting_action_ok_uint,
