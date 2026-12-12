@@ -35,30 +35,30 @@ In this menu, you choose a value between 0 and 255.
 
 NOTE: I find that even when the values are set to 1, the light bar is plenty bright.
 
-Refresher on RetroArch's controls:
-Left on the d-pad = Jump up by 10 at a time.
-Right on the d-pad = Jump down by 10 at a time.
-L1 (Left Bumper) = Jump up by 10 at a time.
-R1 (Right Bumper) = Jump down by 10 at a time.
-L2 (Left Trigger) = Jump to the top of the list.
-R2 (Right Trigger) = Jump to the bottom of the list.
-L3 (Push Left Analog Stick inward) = Jump to the top of the list.
-R3 (Push Right Analog Stick inward) = Jump to the bottom of the list.
-Triangle Button (the top face button) = Search. Yes, really. You can type in a specific value and jump straight to it.
+Refresher on RetroArch's controls:\
+Left on the d-pad = Jump up by 10 at a time.\
+Right on the d-pad = Jump down by 10 at a time.\
+L1 (Left Bumper) = Jump up by 10 at a time.\
+R1 (Right Bumper) = Jump down by 10 at a time.\
+L2 (Left Trigger) = Jump to the top of the list.\
+R2 (Right Trigger) = Jump to the bottom of the list.\
+L3 (Push Left Analog Stick inward) = Jump to the top of the list.\
+R3 (Push Right Analog Stick inward) = Jump to the bottom of the list.\
+Triangle Button (the top face button) = Search. Yes, really. You can type in a specific value and jump straight to it.\
 
 Here are some color combinations for quick reference if you are unused to choosing colors by adjusting RGB values:
 
-Orange: Red = 2, Green = 1, Blue = 0.
-Yellow: Red = 1, Green = 1, Blue = 0.
-Chartreuse: Red = 1, Green = 2, Blue = 0.
+Orange: Red = 2, Green = 1, Blue = 0.\
+Yellow: Red = 1, Green = 1, Blue = 0.\
+Chartreuse: Red = 1, Green = 2, Blue = 0.\
 
-Spring: Red = 0, Green = 2, Blue = 1.
-Cyan: Red = 0, Green = 1, Blue = 1.
-Spring: Red = 0, Green = 2, Blue = 1.
+Spring: Red = 0, Green = 2, Blue = 1.\
+Cyan: Red = 0, Green = 1, Blue = 1.\
+Spring: Red = 0, Green = 2, Blue = 1.\
 
-Violet: Red = 1, Green = 0, Blue = 2.
-Magenta: Red = 1, Green = 0, Blue = 1.
-Rose: Red = 2, Green = 0, Blue = 1.
+Violet: Red = 1, Green = 0, Blue = 2.\
+Magenta: Red = 1, Green = 0, Blue = 1.\
+Rose: Red = 2, Green = 0, Blue = 1.\
 
 You could also set all the values to zero if you prefer to keep the light bar OFF.
 
