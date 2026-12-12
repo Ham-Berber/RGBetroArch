@@ -42,11 +42,11 @@ Left on the d-pad = Jump up by 10 at a time.\
 Right on the d-pad = Jump down by 10 at a time.\
 L1 (Left Bumper) = Jump up by 10 at a time.\
 R1 (Right Bumper) = Jump down by 10 at a time.\
-L2 (Left Trigger) = Jump to the top of the list.\
-R2 (Right Trigger) = Jump to the bottom of the list.\
 L3 (Push Left Analog Stick inward) = Jump to the top of the list.\
 R3 (Push Right Analog Stick inward) = Jump to the bottom of the list.\
 Triangle Button (the top face button) = Search. Yes, really. You can type in a specific value and jump straight to it.\
+
+L2/R2 normally jump to the previous/next item with a different "first letter", but they are effectively the same as L3 and R3 when working with a list of numbers.
 
 Here are some color combinations for quick reference if you are unused to choosing colors by adjusting RGB values:
 
