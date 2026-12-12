@@ -33,6 +33,12 @@
 #define RARCH_FIRST_MISC_CUSTOM_BIND   RARCH_LIGHTGUN_BIND_LIST_END
 #define RARCH_FIRST_META_KEY           RARCH_CUSTOM_BIND_LIST_END
 
+/* Source-only remaps. They never appear in a core's destination list. */
+#define RARCH_TOUCH_CONTACT            RARCH_CUSTOM_BIND_LIST_END
+#define RARCH_TOUCH_CLICK              (RARCH_TOUCH_CONTACT + 1)
+#define RARCH_REMAP_SOURCE_END         (RARCH_TOUCH_CLICK + 1)
+#define RARCH_ENVIRONMENT_TOUCH_REMAP  (RETRO_ENVIRONMENT_PRIVATE | 0x4453)
+
 #define RARCH_UNMAPPED                 1024
 #define RARCH_NO_BIND                  "---"
 

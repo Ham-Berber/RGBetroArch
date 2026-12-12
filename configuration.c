@@ -12417,6 +12417,17 @@ bool input_remapping_load_file(void *data, const char *path)
    input_remapping_set_defaults(false);
    runloop_st->name.remapfile = strdup(path);
 
+   for (j = RARCH_TOUCH_CONTACT; j <= RARCH_TOUCH_CLICK; j++)
+   {
+      int target;
+      const char *key = j == RARCH_TOUCH_CONTACT
+         ? "input_player1_touchpad_contact" : "input_player1_touchpad_click";
+      if (config_get_int(conf, key, &target))
+         configuration_set_uint(settings, settings->uints.input_remap_ids[0][j],
+               (target >= 0 && target < RARCH_ANALOG_BIND_LIST_END)
+               ? (unsigned)target : RARCH_UNMAPPED);
+   }
+
    for (i = 0; i < MAX_USERS; i++)
    {
       size_t _len;
@@ -12606,6 +12617,18 @@ bool input_remapping_save_file(const char *path)
    if (!(conf = config_file_new_alloc()))
       return false;
 
+   for (j = RARCH_TOUCH_CONTACT; j <= RARCH_TOUCH_CLICK; j++)
+   {
+      unsigned target = settings->uints.input_remap_ids[0][j];
+      unsigned def    = j == RARCH_TOUCH_CONTACT ? RARCH_UNMAPPED : RETRO_DEVICE_ID_JOYPAD_R2;
+      const char *key = j == RARCH_TOUCH_CONTACT
+         ? "input_player1_touchpad_contact" : "input_player1_touchpad_click";
+      if (target == def)
+         config_unset(conf, key);
+      else
+         config_set_int(conf, key, target == RARCH_UNMAPPED ? -1 : (int)target);
+   }
+
    for (i = 0; i < MAX_USERS; i++)
    {
       size_t _len;
@@ -12665,7 +12688,7 @@ bool input_remapping_save_file(const char *path)
                key_string, '_', sizeof(_ident));
 
          /* Only save modified button values */
-         if (remap_id == j)
+         if (remap_id == input_remapping_default_button(runloop_st->system.touch_remap, i, j))
             config_unset(conf, _ident);
          else
          {

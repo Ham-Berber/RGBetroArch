@@ -906,6 +906,8 @@ static bool sdl3_joypad_get_touchpad(unsigned pad, input_pad_view_t *view)
    }
    if (SDL_GetGamepadButton(gamepad, SDL_GAMEPAD_BUTTON_TOUCHPAD))
       down |= INPUT_PAD_TOUCH_PRESS;
+   view->touch_height = SDL_GetGamepadType(gamepad) == SDL_GAMEPAD_TYPE_PS5
+         ? 1070 : 920;
    view->touch_down = down;
    return true;
 }

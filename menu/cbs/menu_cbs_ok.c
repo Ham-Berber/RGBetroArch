@@ -8954,15 +8954,16 @@ static int action_ok_push_dropdown_item_input_description(const char *path,
 
    if (     !settings
        ||  (entry_type < MENU_SETTINGS_INPUT_DESC_BEGIN)
+       ||  (entry_type > MENU_SETTINGS_INPUT_DESC_END)
        || ((remap_idx >= RARCH_CUSTOM_BIND_LIST_END)
        &&  (remap_idx != RARCH_UNMAPPED)))
       return -1;
 
    /* Determine user/button indices */
-   user_idx = (entry_type - MENU_SETTINGS_INPUT_DESC_BEGIN) / RARCH_ANALOG_BIND_LIST_END;
-   btn_idx  = (entry_type - MENU_SETTINGS_INPUT_DESC_BEGIN) - RARCH_ANALOG_BIND_LIST_END * user_idx;
+   user_idx = MENU_REMAP_USER(entry_type);
+   btn_idx  = MENU_REMAP_SOURCE(entry_type);
 
-   if ((user_idx >= MAX_USERS) || (btn_idx >= RARCH_CUSTOM_BIND_LIST_END))
+   if ((user_idx >= MAX_USERS) || (btn_idx >= RARCH_REMAP_SOURCE_END))
       return -1;
 
    /* Assign new mapping */
