@@ -9732,6 +9732,18 @@ static unsigned menu_displaylist_parse_input_controllers(
    return count;
 }
 
+#define PORT_SETTINGS(n) { MENU_ENUM_LABEL_INPUT_LIGHTBAR_PORT_##n, \
+      MENU_ENUM_LABEL_INPUT_LIGHTBAR_PORT_##n##_RED, \
+      MENU_ENUM_LABEL_INPUT_LIGHTBAR_PORT_##n##_GREEN, \
+      MENU_ENUM_LABEL_INPUT_LIGHTBAR_PORT_##n##_BLUE }
+static const enum msg_hash_enums lightbar_port_settings[16][4] = {
+   PORT_SETTINGS(1), PORT_SETTINGS(2), PORT_SETTINGS(3), PORT_SETTINGS(4),
+   PORT_SETTINGS(5), PORT_SETTINGS(6), PORT_SETTINGS(7), PORT_SETTINGS(8),
+   PORT_SETTINGS(9), PORT_SETTINGS(10), PORT_SETTINGS(11), PORT_SETTINGS(12),
+   PORT_SETTINGS(13), PORT_SETTINGS(14), PORT_SETTINGS(15), PORT_SETTINGS(16),
+};
+#undef PORT_SETTINGS
+
 unsigned menu_displaylist_build_list(
       file_list_t *list,
       settings_t *settings,
@@ -9742,6 +9754,17 @@ unsigned menu_displaylist_build_list(
    unsigned count             = 0;
    uint32_t flags             = runloop_get_flags();
    struct menu_state *menu_st = menu_state_get_ptr();
+
+   if (type >= DISPLAYLIST_INPUT_LIGHTBAR_PORT_1_LIST &&
+       type <= DISPLAYLIST_INPUT_LIGHTBAR_PORT_16_LIST)
+   {
+      unsigned port = type - DISPLAYLIST_INPUT_LIGHTBAR_PORT_1_LIST;
+      for (i = 1; i <= 3; i++)
+         if (MENU_DISPLAYLIST_PARSE_SETTINGS_ENUM(list,
+                  lightbar_port_settings[port][i], PARSE_ONLY_UINT, false) == 0)
+            count++;
+      return count;
+   }
 
    switch (type)
    {
@@ -10025,6 +10048,16 @@ unsigned menu_displaylist_build_list(
                   count++;
             }
          }
+         break;
+      case DISPLAYLIST_INPUT_LIGHTBAR_LIST:
+         if (MENU_DISPLAYLIST_PARSE_SETTINGS_ENUM(list,
+                  MENU_ENUM_LABEL_INPUT_LIGHTBAR_BEHAVIOR, PARSE_ONLY_UINT, false) == 0)
+            count++;
+         if (settings->uints.input_lightbar_behavior == 1)
+            for (i = 0; i < 16; i++)
+               if (MENU_DISPLAYLIST_PARSE_SETTINGS_ENUM(list,
+                        lightbar_port_settings[i][0], PARSE_ACTION, false) == 0)
+                  count++;
          break;
       case DISPLAYLIST_INPUT_HAPTIC_FEEDBACK_SETTINGS_LIST:
          {
@@ -11065,6 +11098,7 @@ unsigned menu_displaylist_build_list(
                {MENU_ENUM_LABEL_INPUT_HOTKEY_BINDS,                    PARSE_ACTION,     true},
                {MENU_ENUM_LABEL_INPUT_MENU_SETTINGS,                   PARSE_ACTION,     true},
                {MENU_ENUM_LABEL_INPUT_SENSOR_SETTINGS,                 PARSE_ACTION,     true},
+               {MENU_ENUM_LABEL_INPUT_LIGHTBAR,                        PARSE_ACTION,     true},
                {MENU_ENUM_LABEL_INPUT_HAPTIC_FEEDBACK_SETTINGS,        PARSE_ACTION,     true},
                {MENU_ENUM_LABEL_INPUT_MAX_USERS,                       PARSE_ONLY_UINT,  true},
                {MENU_ENUM_LABEL_CONFIRM_QUIT,                          PARSE_ONLY_BOOL,  true},
@@ -18826,6 +18860,9 @@ static bool menu_displaylist_ctl_internal(
          case DISPLAYLIST_INPUT_HEADSET_CONTROLS_LIST:
          case DISPLAYLIST_INPUT_HOTKEY_BINDS_LIST:
          case DISPLAYLIST_INPUT_TURBO_FIRE_SETTINGS_LIST:
+#define LIGHTBAR_PAGE(tag, name) case DISPLAYLIST_##tag##_LIST:
+#include "../settings/lightbar_pages.h"
+#undef LIGHTBAR_PAGE
          case DISPLAYLIST_INPUT_HAPTIC_FEEDBACK_SETTINGS_LIST:
          case DISPLAYLIST_INPUT_SENSOR_SETTINGS_LIST:
          case DISPLAYLIST_NETPLAY_REQUEST_DEVICES_LIST:

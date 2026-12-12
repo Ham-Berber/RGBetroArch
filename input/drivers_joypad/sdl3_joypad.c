@@ -37,6 +37,7 @@ typedef struct _sdl3_joypad
    SDL_Joystick   *joypad;
    SDL_Gamepad    *gamepad;
    SDL_JoystickID  jid; /* 0 = Invalid ID */
+   uint32_t        lightbar_color;
    unsigned        num_axes;
    unsigned        num_buttons;
    unsigned        num_hats;
@@ -154,23 +155,47 @@ static bool sdl3_joypad_set_rumble_gain(unsigned pad, unsigned gain)
    return true;
 }
 
+static unsigned sdl3_lightbar_player(unsigned slot)
+{
+   return sdl3_joypad_players[slot] == SDL3_PLAYER_UNTOLD
+      ? slot + 1 : sdl3_joypad_players[slot];
+}
+
+static uint32_t sdl3_lightbar_color(const settings_t *settings, unsigned player)
+{
+   if (!player || player > MAX_USERS)
+      return 0;
+   if (settings && settings->uints.input_lightbar_behavior == 1)
+   {
+      const unsigned *rgb = settings->uints.input_lightbar_rgb[player - 1];
+      return ((rgb[0] > 255 ? 255 : rgb[0]) << 16)
+           | ((rgb[1] > 255 ? 255 : rgb[1]) << 8)
+           |  (rgb[2] > 255 ? 255 : rgb[2]);
+   }
+   return (sdl3_joypad_led[player - 1][0] << 16)
+        | (sdl3_joypad_led[player - 1][1] << 8)
+        |  sdl3_joypad_led[player - 1][2];
+}
+
+static void sdl3_lightbar_apply(unsigned slot, uint32_t rgb)
+{
+   sdl3_joypads[slot].lightbar_color = rgb;
+   SDL_SetJoystickLED(sdl3_joypads[slot].joypad,
+         (uint8_t)(rgb >> 16), (uint8_t)(rgb >> 8), (uint8_t)rgb);
+}
+
 /* Shows the slot's player on the pad: its player number, and its LED
  * in that player's colour. The slot's own until set_player() says. */
 static void sdl3_joypad_show_player(unsigned slot)
 {
    SDL_Joystick *joypad = sdl3_joypads[slot].joypad;
-   unsigned player      = sdl3_joypad_players[slot] == SDL3_PLAYER_UNTOLD
-      ? slot + 1 : sdl3_joypad_players[slot];
+   unsigned player      = sdl3_lightbar_player(slot);
 
    if (!joypad)
       return;
    if (SDL_GetJoystickPlayerIndex(joypad) != (int)player - 1)
       SDL_SetJoystickPlayerIndex(joypad, (int)player - 1);
-   if (player > 0 && player <= MAX_USERS)
-      SDL_SetJoystickLED(joypad, sdl3_joypad_led[player - 1][0],
-            sdl3_joypad_led[player - 1][1], sdl3_joypad_led[player - 1][2]);
-   else
-      SDL_SetJoystickLED(joypad, 0, 0, 0);
+   sdl3_lightbar_apply(slot, sdl3_lightbar_color(config_get_ptr(), player));
 }
 
 /* The gamepad subsystem is SDL's own, not the video driver's */
@@ -651,6 +676,8 @@ static int16_t sdl3_joypad_state(
 static void sdl3_joypad_poll(void)
 {
    SDL_Event event;
+   const settings_t *settings = config_get_ptr();
+   unsigned slot;
 
    /* Detects devices too: before the read, so the flush below can't
     * drop what it adds. */
@@ -670,6 +697,15 @@ static void sdl3_joypad_poll(void)
             break;
       }
    }
+
+   /* Config reloads and menu edits use the same path. Send only changes. */
+   for (slot = 0; slot < MAX_USERS; slot++)
+      if (sdl3_joypads[slot].joypad)
+      {
+         uint32_t color = sdl3_lightbar_color(settings, sdl3_lightbar_player(slot));
+         if (color != sdl3_joypads[slot].lightbar_color)
+            sdl3_lightbar_apply(slot, color);
+      }
 
    /* Flush all remaining gamepad/joystick input events, since we handle
     * it directly. Hotplug is left for the next poll. */

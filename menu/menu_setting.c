@@ -9653,6 +9653,14 @@ static size_t setting_get_string_representation_gamepad_combo(
    return 0;
 }
 
+static size_t setting_get_string_representation_lightbar_behavior(
+      rarch_setting_t *setting, char *s, size_t len)
+{
+   return strlcpy(s, msg_hash_to_str(setting_uint_get(setting) == 1
+         ? MENU_ENUM_LABEL_VALUE_SHOW_CONTENTLESS_CORES_CUSTOM
+         : MENU_ENUM_LABEL_VALUE_VIDEO_HDR_DISPLAY_DEFAULT), len);
+}
+
 static size_t setting_get_string_representation_turbo_mode(
       rarch_setting_t *setting, char *s, size_t len)
 {

@@ -926,6 +926,74 @@ MSG_HASH(
    "deferred_input_turbo_fire_settings_list"
    )
 MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_LIST,
+   "deferred_input_lightbar_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_1_LIST,
+   "deferred_input_lightbar_port_1_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_2_LIST,
+   "deferred_input_lightbar_port_2_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_3_LIST,
+   "deferred_input_lightbar_port_3_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_4_LIST,
+   "deferred_input_lightbar_port_4_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_5_LIST,
+   "deferred_input_lightbar_port_5_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_6_LIST,
+   "deferred_input_lightbar_port_6_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_7_LIST,
+   "deferred_input_lightbar_port_7_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_8_LIST,
+   "deferred_input_lightbar_port_8_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_9_LIST,
+   "deferred_input_lightbar_port_9_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_10_LIST,
+   "deferred_input_lightbar_port_10_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_11_LIST,
+   "deferred_input_lightbar_port_11_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_12_LIST,
+   "deferred_input_lightbar_port_12_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_13_LIST,
+   "deferred_input_lightbar_port_13_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_14_LIST,
+   "deferred_input_lightbar_port_14_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_15_LIST,
+   "deferred_input_lightbar_port_15_list"
+   )
+MSG_HASH(
+   MENU_ENUM_LABEL_DEFERRED_INPUT_LIGHTBAR_PORT_16_LIST,
+   "deferred_input_lightbar_port_16_list"
+   )
+MSG_HASH(
    MENU_ENUM_LABEL_DEFERRED_INPUT_HAPTIC_FEEDBACK_SETTINGS_LIST,
    "deferred_input_haptic_feedback_settings_list"
    )
