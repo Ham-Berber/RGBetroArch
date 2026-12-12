@@ -12,7 +12,7 @@ Choose "sdl3".
 ![step 3](docs/guide/RetroArch_2026-12-12_10_18_04.png)\
 Tap the "Back" button a couple of times. Go to Main Menu --> Restart
 
-After restarting, the light bar on your DualShock 4 or DualSense controller should turn **BRIGHT** blue. Like, #0000FF blue.
+After restarting, the light bar on your DualShock 4 or DualSense controller should turn **BRIGHT** blue. Like, $\color{#0000FF}{\textsf{#0000FF}}$ blue.
 
 ![step 4](docs/guide/RetroArch_2026-12-12_10_18_25.png)\
 Go to Settings --> Input.
