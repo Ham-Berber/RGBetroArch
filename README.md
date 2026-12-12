@@ -56,7 +56,7 @@ $\color{#80ff00}{\textsf{Chartreuse}}$: Red = 1, Green = 2, Blue = 0.\
 
 $\color{#00ff80}{\textsf{Spring}}$: Red = 0, Green = 2, Blue = 1.\
 $\color{#00ffff}{\textsf{Cyan}}$: Red = 0, Green = 1, Blue = 1.\
-$\color{#0080ff}{\textsf{Azureg}}$: Red = 0, Green = 2, Blue = 1.\
+$\color{#0080ff}{\textsf{Azure}}$: Red = 0, Green = 2, Blue = 1.\
 
 $\color{#8000ff}{\textsf{Violet}}$: Red = 1, Green = 0, Blue = 2.\
 $\color{#ff00ff}{\textsf{Magenta}}$: Red = 1, Green = 0, Blue = 1.\
