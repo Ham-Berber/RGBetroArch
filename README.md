@@ -50,17 +50,17 @@ L2/R2 (Triggers) normally jump to the previous/next item with a different "first
 
 Here are some color combinations for quick reference if you are unused to choosing colors by adjusting RGB values:
 
-Orange: Red = 2, Green = 1, Blue = 0.\
-Yellow: Red = 1, Green = 1, Blue = 0.\
-Chartreuse: Red = 1, Green = 2, Blue = 0.\
+$\color{#ff8000}{\textsf{Orange}}$: Red = 2, Green = 1, Blue = 0.\
+$\color{#ffff00}{\textsf{Yellow}}$: Red = 1, Green = 1, Blue = 0.\
+$\color{#80ff00}{\textsf{Chartreuse}}$: Red = 1, Green = 2, Blue = 0.\
 
-Spring: Red = 0, Green = 2, Blue = 1.\
-Cyan: Red = 0, Green = 1, Blue = 1.\
-Spring: Red = 0, Green = 2, Blue = 1.\
+$\color{#80ff00}{\textsf{Spring}}$: Red = 0, Green = 2, Blue = 1.\
+$\color{#00ffff}{\textsf{Cyan}}$: Red = 0, Green = 1, Blue = 1.\
+$\color{#0080ff}{\textsf{Azureg}}$: Red = 0, Green = 2, Blue = 1.\
 
-Violet: Red = 1, Green = 0, Blue = 2.\
-Magenta: Red = 1, Green = 0, Blue = 1.\
-Rose: Red = 2, Green = 0, Blue = 1.\
+$\color{#8000ff}{\textsf{Violet}}$: Red = 1, Green = 0, Blue = 2.\
+$\color{#ff00ff}{\textsf{Magenta}}$: Red = 1, Green = 0, Blue = 1.\
+$\color{#ff0080}{\textsf{Rose}}$: Red = 2, Green = 0, Blue = 1.\
 
 You could also set all the values to zero if you prefer to keep the light bar OFF.
 
