@@ -107,7 +107,7 @@ Triangle Button (the top face button) = Search. Yes, really. You can type in a s
 
 L2/R2 (Triggers) normally jump to the previous/next item with a different "first letter", but they are effectively the same as L3 and R3 when working with a list of numbers.
 
-Here are some color combinations for quick reference if you are unused to choosing colors by adjusting RGB values:
+Here are some color combinations for quick reference if you are new to choosing colors by adjusting RGB values:
 
 $\color{#ff8000}{\textsf{Orange}}$: Red = 2, Green = 1, Blue = 0.\
 $\color{#ffff00}{\textsf{Yellow}}$: Red = 1, Green = 1, Blue = 0.\
