@@ -1,4 +1,4 @@
-How to change the color of your DualShock 4's light bar in ~~RetroArch~~ RGBetroArch:
+How to change the color of your DualShock 4 or DualSense's light bar in ~~RetroArch~~ RGBetroArch:
 
 ![step 1](docs/guide/RetroArch_2026-12-12_10_17_43.png)\
 Go to Settings --> Drivers.
@@ -10,9 +10,9 @@ Go to "Controller".
 Choose "sdl3".
 
 ![step 3](docs/guide/RetroArch_2026-12-12_10_18_04.png)\
-Tap the "Back" button. Go to Main Menu --> Restart
+Tap the "Back" button a couple of times. Go to Main Menu --> Restart
 
-After restarting, the light bar on your DualShock 4 controller should turn **BRIGHT** blue. Like, #0000FF blue.
+After restarting, the light bar on your DualShock 4 or DualSense controller should turn **BRIGHT** blue. Like, #0000FF blue.
 
 ![step 4](docs/guide/RetroArch_2026-12-12_10_18_25.png)\
 Go to Settings --> Input.
@@ -21,7 +21,7 @@ Go to Settings --> Input.
 Scroll down to "Light bar". The setting should be between "Motion/Light Sensors" and "Haptic Feedback/Vibration".
 
 ![step 6](docs/guide/RetroArch_2026-12-12_10_18_32.png)\
-Light Bar Behavior is set to "Default" by default. This is RetroArch's default setting. Player 1 is blue, player 2 is red, player 3 is green, and so on. If you want to set a custom color for each port, press the "OK" button and select "Custom".
+Light Bar Behavior is set to "Default" by default. This is RetroArch's default setting. In RetroArch's default setting, player 1 is blue, player 2 is red, player 3 is green, and so on. If you want to set a custom color for each port, press the "OK" button and select "Custom".
 
 ![step 7](docs/guide/RetroArch_2026-12-12_10_18_41.png)\
 Right here. Select "Custom" rather than "Default".
@@ -46,7 +46,7 @@ L3 (Push Left Analog Stick inward) = Jump to the top of the list.\
 R3 (Push Right Analog Stick inward) = Jump to the bottom of the list.\
 Triangle Button (the top face button) = Search. Yes, really. You can type in a specific value and jump straight to it.\
 
-L2/R2 normally jump to the previous/next item with a different "first letter", but they are effectively the same as L3 and R3 when working with a list of numbers.
+L2/R2 (Triggers) normally jump to the previous/next item with a different "first letter", but they are effectively the same as L3 and R3 when working with a list of numbers.
 
 Here are some color combinations for quick reference if you are unused to choosing colors by adjusting RGB values:
 
