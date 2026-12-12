@@ -1,10 +1,10 @@
 # RGBetroArch
 
-RGBetroArch is a fork of RetroArch that allows you to customize
-the color of your controller's light bar directly from within
-RetroArch, without requiring third-party software such as
-DS4Windows. It also supports using a DualShock 4 or DualSense touch pad as a
-Nintendo DS stylus with the [companion melonDS DS core](https://github.com/Ham-Berber/melonds-ds4).
+${\color{red}\mathsf{R}}{\color{green}\mathsf{G}}{\color{blue}\mathsf{B}}\mathsf{etroArch}$ is a fork of RetroArch
+that allows you to customize the color of your controller's light bar directly from within RetroArch,
+without requiring third-party software such as DS4Windows.
+
+It also has some added features to make playing DS games more convenient when paired with the [companion melonDS DS core](https://github.com/Ham-Berber/melonds-ds4), but you may also use RGBetroArch by itself if you just want to change the color of the light bar.
 
 ## Features
 
@@ -16,8 +16,8 @@ Nintendo DS stylus with the [companion melonDS DS core](https://github.com/Ham-B
 
 ## Tested Controllers
 
-- DualShock 4
-- DualSense
+- DualShock 4 v2 (CUH-ZCT2)
+- DualSense (CFI-ZCT1)
 
 ## Installation
 
@@ -27,28 +27,9 @@ Nintendo DS stylus with the [companion melonDS DS core](https://github.com/Ham-B
 
 The original `retroarch.exe` remains untouched. The light bar works independently of the DS core.
 
-## Nintendo DS touch controls
+## melonDS DS4 features
 
-Download the separate [melonds-ds4 Windows x64 release](https://github.com/Ham-Berber/melonds-ds4/releases).
-Extract it into the **same folder** as RGBetroArch. It provides `cores/melondsds_libretro.dll`.
-Back up any existing DLL of that name before extracting.
-
-1. If you already have a configuration, check **Settings → Drivers → Controller**. Choose **sdl3** and restart if necessary.
-2. Load **Nintendo - DS (melonDS DS)** and a game. Check for **1.4.0-touch.1**. Choose **Quick Menu → Core Options → Screen → Touch Mode → Pointer** for touch pad play or **Auto** to also use the right stick.
-3. Slide a finger to aim. Click the pad to tap, or hold **L2** while sliding to draw or scratch. Lifting your finger ends the stroke.
-
-Change these bindings under **Quick Menu → Controls → Port 1 Controls**.
-
-| Input | Default action |
-| --- | --- |
-| Touch Pad Finger Contact | Unbound |
-| Touch Pad Button Click | Touch Joystick |
-| Left Trigger (L2) | Touch Joystick |
-| Right Trigger (R2) | Speedup/Slowdown Pointer+Enable Alternate Controls |
-
-For touch on contact, bind **Touch Pad Finger Contact** to **Touch Joystick**.
-Saved remaps can override the defaults. Standard core updates can replace the custom DLL.
-The earlier `platinum_ds_original.dll` is no longer needed.
+For more information on the added touch pad functionality, see [melonds-ds4](https://github.com/Ham-Berber/melonds-ds4/releases).
 
 ## How to change your controller's light bar color:
 
