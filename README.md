@@ -1,36 +1,36 @@
-![step 1](docs/guide/RetroArch_2026-12-12_10_17_43.png)
+![step 1](docs/guide/RetroArch_2026-12-12_10_17_43.png)\
 Go to Settings --> Drivers.
 
-![step 2](docs/guide/RetroArch_2026-12-12_10_17_49.png)
+![step 2](docs/guide/RetroArch_2026-12-12_10_17_49.png)\
 Go to "Controller".
 
-![step 2](docs/guide/RetroArch_2026-12-12_10_17_57.png)
+![step 2](docs/guide/RetroArch_2026-12-12_10_17_57.png)\
 Choose "sdl3".
 
-![step 3](docs/guide/RetroArch_2026-12-12_10_18_04.png)
+![step 3](docs/guide/RetroArch_2026-12-12_10_18_04.png)\
 Tap the "Back" button. Go to Main Menu --> Restart
 
 After restarting, the light bar on your DualShock 4 controller should turn **BRIGHT** blue. Like, #0000FF blue.
 
-![step 4](docs/guide/RetroArch_2026-12-12_10_18_25.png)
+![step 4](docs/guide/RetroArch_2026-12-12_10_18_25.png)\
 Go to Settings --> Input.
 
-![step 5](docs/guide/RetroArch_2026-12-12_10_18_30.png)
+![step 5](docs/guide/RetroArch_2026-12-12_10_18_30.png)\
 Scroll down to "Light bar". The setting should be between "Motion/Light Sensors" and "Haptic Feedback/Vibration".
 
-![step 6](docs/guide/RetroArch_2026-12-12_10_18_32.png)
+![step 6](docs/guide/RetroArch_2026-12-12_10_18_32.png)\
 Light Bar Behavior is set to "Default" by default. This is RetroArch's default setting. Player 1 is blue, player 2 is red, player 3 is green, and so on. If you want to set a custom color for each port, press the "OK" button and select "Custom".
 
-![step 7](docs/guide/RetroArch_2026-12-12_10_18_41.png)
+![step 7](docs/guide/RetroArch_2026-12-12_10_18_41.png)\
 Right here. Select "Custom" rather than "Default".
 
-![step 8](docs/guide/RetroArch_2026-12-12_10_18_44.png)
+![step 8](docs/guide/RetroArch_2026-12-12_10_18_44.png)\
 After Light Bar Behavior is set to "Custom", you can choose the color for each port's light bar, from port 1 to port 16. Just select the port you want, and press the "OK" button to begin adjusting the light bar's color.
 
-![step 9](docs/guide/RetroArch_2026-12-12_10_18_54.png)
+![step 9](docs/guide/RetroArch_2026-12-12_10_18_54.png)\
 This is the menu that allows you to change the color of a light bar by adjusting the red, green and blue values. Choose either red, blue, or green and press OK to select a value.
 
-![step 10](docs/guide/RetroArch_2026-12-12_10_58_39.png)
+![step 10](docs/guide/RetroArch_2026-12-12_10_58_39.png)\
 In this menu, you choose a value between 0 and 255.
 
 NOTE: I find that even when the values are set to 1, the light bar is plenty bright.
@@ -62,5 +62,5 @@ Rose: Red = 2, Green = 0, Blue = 1.\
 
 You could also set all the values to zero if you prefer to keep the light bar OFF.
 
-![step 11](docs/guide/RetroArch_2026-12-12_10_19_01.png)
+![step 11](docs/guide/RetroArch_2026-12-12_10_19_01.png)\
 Personally, I like to use this color: Red = 0, Green = 1, Blue = 1.
