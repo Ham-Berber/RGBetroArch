@@ -21,22 +21,20 @@ Nintendo DS stylus with the [companion melonDS DS core](https://github.com/Ham-B
 
 ## Installation
 
-1. Download the latest Windows x64 release
-   [here](https://github.com/Ham-Berber/RGBetroArch/releases/latest).
-2. Extract the contents of the ZIP into your RetroArch installation directory.
-3. Launch `retroarch-lightbar.exe`.
+1. Extract the [Windows x64 RetroArch Nightly](https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch.7z).
+2. Extract the [RGBetroArch Windows x64 ZIP](https://github.com/Ham-Berber/RGBetroArch/releases/latest) into the folder containing `retroarch.exe`.
+3. Launch `retroarch-lightbar.exe` first. New Windows configurations use the **sdl3** controller driver. Existing settings are preserved.
 
-The original `retroarch.exe` remains untouched.
+The original `retroarch.exe` remains untouched. The light bar works independently of the DS core.
 
 ## Nintendo DS touch controls
 
-Use the Windows x64 touch pad bundle from [Releases](https://github.com/Ham-Berber/RGBetroArch/releases).
-It includes the matching [melonDS DS fork](https://github.com/Ham-Berber/melonds-ds4).
-Back up any existing `retroarch-lightbar.exe` and `cores/melondsds_libretro.dll` before extracting.
-The light bar settings also work independently of the core.
+Download the separate [melonds-ds4 Windows x64 release](https://github.com/Ham-Berber/melonds-ds4/releases).
+Extract it into the **same folder** as RGBetroArch. It provides `cores/melondsds_libretro.dll`.
+Back up any existing DLL of that name before extracting.
 
-1. Set **Settings → Drivers → Controller** to **sdl3** and restart RGBetroArch.
-2. Load the bundled melonDS DS core and a DS game. Choose **Quick Menu → Core Options → Screen → Touch Mode → Pointer** for touch pad play or **Auto** to also use the right stick.
+1. If you already have a configuration, check **Settings → Drivers → Controller**. Choose **sdl3** and restart if necessary.
+2. Load **Nintendo - DS (melonDS DS)** and a game. Check for **1.4.0-touch.1**. Choose **Quick Menu → Core Options → Screen → Touch Mode → Pointer** for touch pad play or **Auto** to also use the right stick.
 3. Slide a finger to aim. Click the pad to tap, or hold **L2** while sliding to draw or scratch. Lifting your finger ends the stroke.
 
 Change these bindings under **Quick Menu → Controls → Port 1 Controls**.
