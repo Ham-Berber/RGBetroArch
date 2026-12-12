@@ -1,4 +1,33 @@
-How to change the color of your DualShock 4 or DualSense's light bar in ~~RetroArch~~ RGBetroArch:
+# RGBetroArch
+
+RGBetroArch is a fork of RetroArch that allows you to customize
+the color of your controller's light bar directly from within
+RetroArch, without requiring third-party software such as
+DS4Windows.
+
+## Features
+
+- Customizable RGB light bar colors.
+- Independent color settings for up to 16 controller ports.
+- 256 levels of intensity per color channel (16,777,216 combinations).
+- The ability to turn off the light bar entirely.
+- A fix for incorrect DualSense button mappings when using SDL3.
+
+## Tested Controllers
+
+- DualShock 4
+- DualSense
+
+## Installation
+
+1. Download the latest Windows x64 release
+   [here](https://github.com/Ham-Berber/RGBetroArch/releases/latest).
+2. Extract the contents of the ZIP into your RetroArch installation directory.
+3. Launch `retroarch-lightbar.exe`.
+
+The original `retroarch.exe` remains untouched.
+
+## How to change your controller's light bar color:
 
 ![step 1](docs/guide/RetroArch_2026-12-12_10_17_43.png)\
 Go to Settings --> Drivers.
@@ -21,7 +50,7 @@ Go to Settings --> Input.
 Scroll down to "Light bar". The setting should be between "Motion/Light Sensors" and "Haptic Feedback/Vibration".
 
 ![step 6](docs/guide/RetroArch_2026-12-12_10_18_32b.png)\
-Light Bar Behavior is set to "Default" by default. This is RetroArch's default setting. In RetroArch's default setting, player 1 is blue, player 2 is red, player 3 is green, and so on. If you want to set a custom color for each port, press the "OK" button and select "Custom".
+By default, RGBetroArch preserves RetroArch's original light bar behavior (player 1 is blue, player 2 is red, player 3 is green, and so on). To customize these colors, select "Light Bar Behavior" and change it from "Default" to "Custom".
 
 ![step 7](docs/guide/RetroArch_2026-12-12_10_18_41b.png)\
 Right here. Select "Custom" rather than "Default".
@@ -44,7 +73,7 @@ L1 (Left Bumper) = Jump up by 10 at a time.\
 R1 (Right Bumper) = Jump down by 10 at a time.\
 L3 (Push Left Analog Stick inward) = Jump to the top of the list.\
 R3 (Push Right Analog Stick inward) = Jump to the bottom of the list.\
-Triangle Button (the top face button) = Search. Yes, really. You can type in a specific value and jump straight to it.\
+Triangle Button (the top face button) = Search. Yes, really. You can type in a specific value and jump straight to it.
 
 L2/R2 (Triggers) normally jump to the previous/next item with a different "first letter", but they are effectively the same as L3 and R3 when working with a list of numbers.
 
@@ -52,17 +81,29 @@ Here are some color combinations for quick reference if you are unused to choosi
 
 $\color{#ff8000}{\textsf{Orange}}$: Red = 2, Green = 1, Blue = 0.\
 $\color{#ffff00}{\textsf{Yellow}}$: Red = 1, Green = 1, Blue = 0.\
-$\color{#80ff00}{\textsf{Chartreuse}}$: Red = 1, Green = 2, Blue = 0.\
+$\color{#80ff00}{\textsf{Chartreuse}}$: Red = 1, Green = 2, Blue = 0.
 
 $\color{#00ff80}{\textsf{Spring}}$: Red = 0, Green = 2, Blue = 1.\
 $\color{#00ffff}{\textsf{Cyan}}$: Red = 0, Green = 1, Blue = 1.\
-$\color{#0080ff}{\textsf{Azure}}$: Red = 0, Green = 2, Blue = 1.\
+$\color{#0080ff}{\textsf{Azure}}$: Red = 0, Green = 1, Blue = 2.
 
 $\color{#8000ff}{\textsf{Violet}}$: Red = 1, Green = 0, Blue = 2.\
 $\color{#ff00ff}{\textsf{Magenta}}$: Red = 1, Green = 0, Blue = 1.\
-$\color{#ff0080}{\textsf{Rose}}$: Red = 2, Green = 0, Blue = 1.\
+$\color{#ff0080}{\textsf{Rose}}$: Red = 2, Green = 0, Blue = 1.
 
 You could also set all the values to zero if you prefer to keep the light bar OFF.
 
 ![step 11](docs/guide/RetroArch_2026-12-12_10_19_01.png)\
 Personally, I like to use this color: Red = 0, Green = 1, Blue = 1.
+
+## Acknowledgments
+
+RGBetroArch is based on [RetroArch](https://github.com/libretro/RetroArch),
+developed by the libretro team and its contributors.
+
+RGBetroArch is an independent, unofficial fork.
+
+## License
+
+RGBetroArch is distributed under the GNU General Public License v3.0.
+See [COPYING](COPYING) for details.
