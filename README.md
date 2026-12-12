@@ -1,3 +1,5 @@
+How to change the color of your DualShock 4's light bar in ~~RetroArch~~ RGBetroArch:
+
 ![step 1](docs/guide/RetroArch_2026-12-12_10_17_43.png)\
 Go to Settings --> Drivers.
 
