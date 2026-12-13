@@ -22,15 +22,9 @@ It also has some added features to make playing DS games more convenient when pa
 
 ## Installation
 
-1. Extract the [Windows x64 RetroArch Nightly](https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch.7z).
+1. Install [Windows x64 RetroArch Nightly](https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch.7z).
 2. Extract the [RGBetroArch Windows x64 ZIP](https://github.com/Ham-Berber/RGBetroArch/releases/latest) into the folder containing `retroarch.exe`.
 3. Launch `retroarch-lightbar.exe` first. New Windows configurations use the **sdl3** controller driver. Existing settings are preserved.
-
-The original `retroarch.exe` remains untouched. The light bar works independently of the DS core.
-
-## melonDS DS features
-
-Again, RGBetroArch can be used alone by itself just fine, but for more information on the added touch pad functionality, see [melonds-ds4](https://github.com/Ham-Berber/melonds-ds4/releases).
 
 ## How to change your controller's light bar color:
 
