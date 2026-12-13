@@ -1,18 +1,19 @@
 # RGBetroArch
 
 ${\color{red}\mathsf{R}}{\color{green}\mathsf{G}}{\color{blue}\mathsf{B}}\mathsf{etroArch}$ is a fork of RetroArch
-that allows you to customize the color of your controller's light bar directly from within RetroArch,
+that allows you to customize the color of your DualShock 4, or DualSense controller's light bar directly from within RetroArch,
 without requiring third-party software such as DS4Windows.
 
-It also has some added features to make playing DS games more convenient when paired with the [companion melonDS DS core](https://github.com/Ham-Berber/melonds-ds4), but you may also use RGBetroArch by itself if you just want to change the color of the light bar.
+It also has some added features to make playing DS games more convenient when paired with the [companion melonDS DS fork](https://github.com/Ham-Berber/melonds-ds4), but you may also use RGBetroArch by alone by itself if you just want to change the color of the light bar.
 
 ## Features
 
-- Customizable RGB light bar colors.
-- Independent color settings for up to 16 controller ports.
-- 256 levels of intensity per color channel (16,777,216 combinations).
-- The ability to turn off the light bar entirely.
-- A fix for incorrect DualSense button mappings when using SDL3.
+- You can now change the color of the light bar on a DualShock 4 and/or DualSense.
+- The color for each port / player can be changed independently (up to 16 ports / players). Player one can be $\color{red}{\textsf{red}}$, player two can be $\color{blue}{\textsf{blue}}$, etc.
+- Colors are changed by adjusting RGB values. 256 levels of intensity per color channel for 16,777,216 combinations, wowee!
+- **You can also turn the light bar OFF entirely by setting the RGB values to zero, zero, zero.**
+- Additional touch pad features relevant to DS games are available when used together with the [companion melonDS DS core](https://github.com/Ham-Berber/melonds-ds4).
+- Also includes a fix for incorrect DualSense button mappings when using SDL3.
 
 ## Tested Controllers
 
@@ -27,9 +28,9 @@ It also has some added features to make playing DS games more convenient when pa
 
 The original `retroarch.exe` remains untouched. The light bar works independently of the DS core.
 
-## melonDS DS4 features
+## melonDS DS features
 
-For more information on the added touch pad functionality, see [melonds-ds4](https://github.com/Ham-Berber/melonds-ds4/releases).
+Again, RGBetroArch can be used alone by itself just fine, but for more information on the added touch pad functionality, see [melonds-ds4](https://github.com/Ham-Berber/melonds-ds4/releases).
 
 ## How to change your controller's light bar color:
 
@@ -40,7 +41,7 @@ Go to Settings --> Drivers.
 <br>
 
 ![step 2](docs/guide/RetroArch_2026-12-12_10_17_49.png)\
-Go to "Controller".
+Go to "Controller". (NOT **"Input"**!!)
 
 <br>
 <br>
